@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حديقة سارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a kind Saudi mother-teacher — gentle, proud, never preachy; sacred texts set apart and respected.
+   IDEA: Sara's garden — every lesson she learns makes a new flower bloom.
+   PICTURE: a soft garden bed with flowers that open as stars are earned, a small mosque dome on the horizon.
+   COLOUR+TYPE: warm cream, rose, mint, gold, lavender; Baloo Bhaijaan 2, Amiri Quran for ayat.
+   LAYOUT: garden hero → daily tasks → lesson flowers → lesson panel (learn / arrange / practise) → medals → parents. */
+:root{color-scheme:light;--bg:#fff8f1;--bg2:#fdeee6;--ink:#33263d;--mute:#7a6a86;--rose:#e85d9b;--mint:#2bb673;--gold:#f4a90b;--lav:#8b5cf6;--sky:#2f8fe0;--card:#fff;--line:#f1e1ea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;background:radial-gradient(900px 500px at 90% -10%,#ffe3ef,transparent 60%),radial-gradient(800px 500px at -10% 30%,#e3f7ea,transparent 60%),var(--bg);color:var(--ink);font:18px/1.65 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.5vw,40px)}
+.band{padding:clamp(22px,3.5vw,48px) max(4.5vw,14px)}.wrap{max-width:1140px;margin:0 auto}
+.sub{color:var(--mute);margin:.25em 0 0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.btn{background:var(--rose);color:#fff;font-weight:800;border-radius:999px;padding:10px 26px;min-height:50px;box-shadow:0 6px 0 #b83f76;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b83f76}.btn.gold{background:var(--gold);color:#4a3000;box-shadow:0 6px 0 #c4860a}.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 #ead9e3}.btn.mint{background:var(--mint);box-shadow:0 6px 0 #1d8a55}
+.card{background:var(--card);border-radius:28px;box-shadow:0 2px 0 var(--line),0 14px 34px rgba(80,40,90,.08)}
+.quran{font-family:"Amiri Quran","Amiri",serif;line-height:2.2}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}@keyframes bloom{0%{transform:scale(.2) rotate(-40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="star" d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/>
+  <g id="flower"><path d="M0 0v34" stroke="#2bb673" stroke-width="4"/><path d="M0 22q-12-4-14-14q12 2 14 14z" fill="#45c98a"/>
+    <g class="pet"><circle cx="0" cy="-12" r="9"/><circle cx="11" cy="-4" r="9"/><circle cx="7" cy="9" r="9"/><circle cx="-7" cy="9" r="9"/><circle cx="-11" cy="-4" r="9"/></g><circle r="7" fill="#ffd34d"/></g>
+  <g id="sprout"><path d="M0 0v20" stroke="#2bb673" stroke-width="4"/><path d="M0 8q-10-2-12-12q10 1 12 12zM0 6q10-2 12-12q-10 1-12 12z" fill="#45c98a"/></g>
+  <!-- prayer pose icons: modest figure, no face -->
+  <g id="p-stand"><ellipse cx="50" cy="96" rx="26" ry="4" fill="#000" opacity=".07"/><path d="M34 40q16-18 32 0l4 54H30z" fill="currentColor"/><circle cx="50" cy="26" r="13" fill="currentColor"/><path d="M40 52h20" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
+  <g id="p-raise"><ellipse cx="50" cy="96" rx="26" ry="4" fill="#000" opacity=".07"/><path d="M34 40q16-18 32 0l4 54H30z" fill="currentColor"/><circle cx="50" cy="26" r="13" fill="currentColor"/><path d="M37 50L27 42L29 28M63 50L73 42L71 28" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+  <g id="p-bow"><ellipse cx="50" cy="96" rx="34" ry="4" fill="#000" opacity=".07"/><path d="M58 94l2-40h12l2 40z" fill="currentColor"/><rect x="20" y="44" width="54" height="18" rx="9" fill="currentColor"/><circle cx="14" cy="52" r="11" fill="currentColor"/><path d="M36 58L58 74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></g>
+  <g id="p-prost"><ellipse cx="50" cy="96" rx="40" ry="4" fill="#000" opacity=".07"/><path d="M78 94q4-34-16-38q-18-4-34 22l-6 16z" fill="currentColor"/><circle cx="20" cy="86" r="10" fill="currentColor"/><path d="M30 92h20" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></g>
+  <g id="p-sit"><ellipse cx="50" cy="96" rx="32" ry="4" fill="#000" opacity=".07"/><path d="M36 44q14-16 28 0l6 30h12q4 0 4 6v14H24q-2-26 12-50z" fill="currentColor"/><circle cx="50" cy="30" r="12" fill="currentColor"/><path d="M52 66h18" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
+</defs></svg>
+
+<!-- splash -->
+<style>
+#splash{position:fixed;inset:0;z-index:70;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 38%,#fff,#ffe6f1 55%,#e6f7ec)}
+#splash.gone{animation:out .55s forwards}@keyframes out{to{opacity:0;visibility:hidden;transform:scale(1.05)}}
+#splash svg{width:min(260px,62vw);animation:bob 2.4s ease-in-out infinite}
+#splash h1{font-size:clamp(42px,9vw,72px);color:var(--rose)}
+#splash p{color:var(--mute);margin:.2em 0 1em;font-size:21px}
+#splash .btn{font-size:26px;padding:14px 46px}
+</style>
+<div id="splash" role="dialog" aria-label="ترحيب"><div>
+  <svg viewBox="-60 -50 120 110" aria-hidden="true"><use href="#flower" x="0" y="0" style="color:#e85d9b" class="f1"/><use href="#flower" x="-36" y="14" transform="scale(.8)"/><use href="#flower" x="44" y="14" transform="scale(.8)"/></svg>
+  <h1>هلا سارة!</h1>
+  <p>حديقتك تنتظرك، وكل درس يزهّر وردة جديدة</p>
+  <button class="btn" id="go">يلّا نبدأ</button>
+</div></div>
+<style>#splash use{fill:#e85d9b}#splash .pet{fill:#ff8fc0}</style>
+
+<!-- header -->
+<style>
+header{position:sticky;top:0;z-index:30;background:rgba(255,248,241,.9);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;padding:8px max(3vw,12px)}
+header .who{flex:1;display:flex;flex-direction:column;line-height:1.15;min-width:0}
+header .who b{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header .who small{color:var(--rose);font-weight:700;font-size:14px}
+.pill{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 14px;font-weight:800;border:2px solid #ffe08a}
+.pill svg{width:22px;height:22px;fill:var(--gold)}
+.ic{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-size:20px}
+nav.jump{display:flex;gap:6px;overflow-x:auto;padding:0 max(3vw,12px) 8px;scrollbar-width:none}
+nav.jump a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:3px 12px;border-radius:999px;background:#fff}
+</style>
+<header>
+  <div class="wrap">
+    <div class="who"><b>حديقة سارة</b><small id="hdrRank">بذرة صغيرة</small></div>
+    <span class="pill" id="starPill"><svg viewBox="0 0 24 24"><use href="#star"/></svg><span id="starCount">٠</span></span>
+    <button class="ic" id="mute" aria-label="الصوت" aria-pressed="false">🔊</button>
+  </div>
+  <nav class="jump"><a href="#garden">حديقتي</a><a href="#missions">مهام اليوم</a><a href="#lessons">الدروس</a><a href="#medals">الأوسمة</a><a href="#parents">ركن ولي الأمر</a></nav>
+</header>
+
+<!-- garden hero -->
+<style>
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.greet{color:var(--mute);font-size:19px}
+.hero h1{font-size:clamp(40px,7vw,64px);color:var(--rose)}
+.rank{display:inline-flex;align-items:center;gap:10px;margin:10px 0 4px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 16px 4px 8px;font-weight:800;font-size:19px}
+.rank i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:#fff;font-style:normal;font-size:16px}
+.xp{height:18px;background:#fff;border-radius:12px;overflow:hidden;border:2px solid var(--line);margin:10px 0 4px;max-width:480px}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb3d1,var(--rose));transition:width 1s cubic-bezier(.3,1.3,.5,1)}
+.xpl{color:var(--mute);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;max-width:520px}
+.stat{background:#fff;border:2px solid var(--line);border-radius:18px;padding:6px 10px;text-align:center}
+.stat strong{display:block;font-size:26px;line-height:1.1;color:var(--rose)}.stat small{color:var(--mute);font-size:13px}
+.bed{position:relative;border-radius:30px;background:linear-gradient(#e9f8ff 0 52%,#c9ecd3 52% 100%);padding:16px 12px 10px;min-height:280px;overflow:hidden;border:3px solid #fff;box-shadow:0 14px 34px rgba(80,40,90,.1)}
+.dome{position:absolute;top:18px;inset-inline-start:18px;width:90px;opacity:.55}
+.sunc{position:absolute;top:16px;inset-inline-end:22px;width:54px;height:54px;border-radius:50%;background:#ffd34d;box-shadow:0 0 0 12px rgba(255,211,77,.3)}
+.plots{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:118px}
+.plots svg{width:100%;height:70px;overflow:visible}
+.plots .on use{animation:bloom .7s backwards}
+.soil{position:absolute;left:0;right:0;bottom:0;height:16px;background:#b98a63;border-radius:0 0 26px 26px}
+.bubble{margin-top:14px;background:#fff;border-radius:20px;padding:8px 16px;font-weight:700;color:var(--ink);border:2px solid var(--line);max-width:460px;transition:opacity .3s}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band hero" id="garden"><div class="wrap">
+  <div>
+    <div class="greet" id="greet">أهلًا</div>
+    <h1>سارة الحربي</h1>
+    <div class="rank"><i id="rankN">١</i><span id="rankT">بذرة صغيرة</span></div>
+    <div class="xp" role="progressbar" aria-label="نقاط التقدم"><i id="xpBar"></i></div>
+    <div class="xpl" id="xpLbl"></div>
+    <div class="stats">
+      <div class="stat"><strong id="stStars">٠</strong><small>نجمة</small></div>
+      <div class="stat"><strong id="stFlowers">٠</strong><small>وردة</small></div>
+      <div class="stat"><strong id="stDays">١</strong><small>أيام متتالية</small></div>
+      <div class="stat"><strong id="stMedals">٠</strong><small>أوسمة</small></div>
+    </div>
+    <div class="bubble" id="bubble" aria-live="polite">كل سؤال تجاوبينه يسقي حديقتك!</div>
+  </div>
+  <div class="bed" aria-label="حديقة سارة">
+    <div class="sunc"></div>
+    <svg class="dome" viewBox="0 0 100 70" aria-hidden="true"><path d="M20 70V40q30-34 60 0v30z" fill="#fff"/><path d="M50 6v10" stroke="#fff" stroke-width="3"/><circle cx="50" cy="5" r="3" fill="#fff"/><rect x="2" y="24" width="10" height="46" fill="#fff"/><rect x="88" y="24" width="10" height="46" fill="#fff"/></svg>
+    <div class="plots" id="plots"></div>
+    <div class="soil"></div>
+  </div>
+</div></section>
+
+<!-- missions -->
+<style>
+.mis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.mi{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.mi .t{font-weight:800}
+.mi .bar{height:12px;background:#f6eef3;border-radius:8px;overflow:hidden}.mi .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),#7fe0b0)}
+.mi small{color:var(--mute)}.mi.ok{outline:3px solid var(--mint)}.mi.ok .t::before{content:"✓ ";color:var(--mint)}
+@media(max-width:760px){.mis{grid-template-columns:1fr}}
+</style>
+<section class="band" id="missions" style="padding-top:0"><div class="wrap">
+  <h2>مهام اليوم</h2>
+  <p class="sub">ثلاث مهام كل يوم — أنجزيها كلها تاخذين ١٠ نجوم زيادة</p>
+  <div class="mis" id="misList"></div>
+</div></section>
+
+<!-- lessons grid -->
+<style>
+.lessons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.ls{background:#fff;border-radius:26px;padding:14px 10px 12px;text-align:center;border:3px solid transparent;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(80,40,90,.06);transition:transform .15s}
+.ls:hover{transform:translateY(-5px)}.ls.sel{border-color:var(--c)}
+.ls .ring{position:relative;width:86px;height:86px;margin:0 auto 6px}
+.ls .ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ls .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:38px}
+.ls b{display:block;font-size:19px;line-height:1.2}.ls small{color:var(--mute);font-size:14px}
+@media(max-width:860px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="lessons"><div class="wrap">
+  <h2>دروس الحديقة</h2>
+  <p class="sub">كل درس وردة — الحلقة حولها تكبر كل ما تعلّمتي أكثر. الأسئلة من كتاب الدراسات الإسلامية للصف الرابع (طبعة ١٤٤٨).</p>
+  <div class="lessons" id="lessonGrid"></div>
+</div></section>
+
+<!-- lesson panel -->
+<style>
+#panel{display:none}
+.ph{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.ph .em{font-size:46px}.ph h2{color:var(--c)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.tabs button{background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 18px;font-weight:800;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.pane{padding:clamp(14px,3vw,28px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lc{background:var(--bg);border-radius:22px;padding:14px 16px;text-align:start;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+.lc:hover{transform:translateY(-3px)}.lc.heard{border-color:var(--c)}
+.lc .n{width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.lc b{font-size:20px}.lc p{margin:0;color:var(--ink);font-size:16px;line-height:1.6}
+.lc .play{color:var(--c);font-size:14px;font-weight:700}
+.facts{display:grid;gap:10px;margin-top:16px}
+.fact{background:#fff;border-inline-start:6px solid var(--c);border-radius:14px;padding:10px 14px;text-align:start;border-top:0}
+.fact b{display:block}.fact span{font-size:16px}
+.step{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:center}
+.step svg{width:100%;max-width:190px;color:var(--lav);background:#f4efff;border-radius:26px;padding:12px}
+.step h3{font-size:clamp(24px,4vw,32px);color:var(--lav)}
+.say{margin-top:10px;background:#f4efff;border-radius:18px;padding:12px 16px;font-weight:800;font-size:clamp(19px,3vw,23px);line-height:1.8}
+.nav2{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.sdots{display:flex;gap:5px;flex-wrap:wrap}.sdots i{width:12px;height:12px;border-radius:50%;background:#e6dcf7}.sdots i.on{background:var(--lav)}
+.pray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pr{background:var(--bg);border-radius:22px;padding:12px 8px;text-align:center;border:2px solid var(--line)}
+.pr .e{font-size:40px}.pr b{display:block;font-size:20px}.pr .rk{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:0 12px;font-weight:800;margin:4px 0}.pr small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.ayat{text-align:center;font-size:clamp(24px,4.4vw,34px);color:#0b5f57;background:#f1fbf9;border-radius:22px;padding:14px;border:2px solid #cdeee8}
+.ayat span{display:block}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:700px){.step{grid-template-columns:1fr;text-align:center}.step svg{margin:0 auto;max-width:150px}.pray{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* game */
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;background:#f1e7ee}.dots i.ok{background:var(--mint)}.dots i.half{background:var(--gold)}.dots i.now{box-shadow:0 0 0 3px var(--rose)}
+.combo{font-weight:800;color:var(--rose)}
+.q{font-size:clamp(22px,4vw,32px);font-weight:800;margin:4px auto 12px;max-width:32ch;text-align:center}
+.hq{display:block;margin:0 auto 14px;background:var(--lav);box-shadow:0 6px 0 #6b3fd6}
+.opts{display:flex;flex-direction:column;align-items:center;gap:12px}
+.opts button{background:#fff;border:3px solid var(--line);border-radius:20px;min-width:min(460px,94%);padding:10px 20px;font-size:clamp(18px,3.2vw,23px);font-weight:700;box-shadow:0 5px 0 #efe2ea;transition:transform .1s}
+.opts button:active{transform:translateY(3px)}
+.opts button.ok{background:#e1f7ea;border-color:var(--mint)}.opts button.no{background:#ffe3ea;border-color:var(--rose);animation:shake .4s}.opts button.reveal{border-color:var(--mint);box-shadow:0 0 0 5px rgba(43,182,115,.3)}
+.ord{display:grid;gap:8px;max-width:520px;margin:0 auto}
+.ord .slot{min-height:48px;border-radius:14px;border:3px dashed #e6d6e0;display:flex;align-items:center;gap:10px;padding:4px 12px;font-weight:700}
+.ord .slot.f{border-style:solid;border-color:var(--mint);background:#e9f9f0}
+.ord .slot i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#f1e7ee;display:grid;place-items:center;font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.pool button{background:#fff;border:3px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:700;box-shadow:0 4px 0 #efe2ea}
+.pool button.no{border-color:var(--rose);animation:shake .4s}
+.src{color:var(--mute);font-size:14px;margin-top:14px;text-align:center}
+.sum{text-align:center;padding:20px 0}.sum svg{width:clamp(60px,13vw,90px);fill:#efe2ea}.sum svg.on{fill:var(--gold);animation:pop .5s backwards}.sum svg:nth-child(2){animation-delay:.2s}.sum svg:nth-child(3){animation-delay:.4s}
+</style>
+<section class="band" id="panel"><div class="wrap">
+  <div class="ph"><span class="em" id="pEm"></span><div><h2 id="pName"></h2><div class="sub" id="pSrc" style="font-size:15px"></div></div></div>
+  <div class="tabs" role="tablist" id="pTabs"></div>
+  <div class="pane card" id="pane" aria-live="polite"></div>
+  <p style="text-align:center;margin-top:16px"><button class="btn ghost" id="backBtn">رجوع للدروس</button></p>
+</div></section>
+
+<!-- medals -->
+<style>
+.medals{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:16px}
+.md{text-align:center;padding:10px 4px;border-radius:20px;background:#fff;border:2px solid var(--line)}
+.md svg{width:56px;height:66px}.md b{display:block;font-size:15px;line-height:1.2;margin-top:2px}.md small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.md.off{opacity:.5}.md.off svg{filter:grayscale(1)}
+@media(max-width:900px){.medals{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:480px){.medals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="medals"><div class="wrap">
+  <h2>أوسمة سارة</h2>
+  <p class="sub">كل وسام يحكي إنجاز — كم وسام بتجمعين؟</p>
+  <div class="medals" id="medalList"></div>
+</div></section>
+
+<!-- parents -->
+<style>
+#parents details{padding:6px 20px 18px}
+#parents summary{cursor:pointer;font-size:22px;font-weight:800;padding:10px 0;list-style:none}
+#parents summary::before{content:"＋ ";color:var(--rose)}#parents details[open] summary::before{content:"− "}
+.acc{display:grid;gap:10px;margin:8px 0 16px}
+.acc div{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:16px}
+.acc .b{height:14px;background:#f6eef3;border-radius:8px;overflow:hidden}.acc .b i{display:block;height:100%}
+.acc span:last-child{text-align:end;color:var(--mute);white-space:nowrap}
+#resetBox{display:none;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+footer{text-align:center;color:var(--mute);font-size:15px;padding:22px 16px 46px}
+</style>
+<section class="band" id="parents"><div class="wrap card"><details>
+  <summary>ركن ولي الأمر</summary>
+  <p class="sub" style="font-size:16px">المحتوى مبني على كتاب «الدراسات الإسلامية» للصف الرابع الابتدائي، الفصل الدراسي الأول ١٤٤٨هـ (منصة مدرستي): الطهارة والوضوء، التيمم، المسح على الخفين، منزلة الصلاة ومواقيتها، صلاة الجماعة، آداب المسجد، أركان الصلاة وواجباتها، تفسير الفاتحة، والأذكار بعد الصلاة. وأركان الإسلام والإيمان من حديثَي «بُني الإسلام على خمس» وجبريل عليه السلام.</p>
+  <p class="sub" style="font-size:16px">الأدعية والأذكار مكتوبة بالفصحى كما وردت، والتعليمات والتشجيع باللهجة السعودية. آيات الفاتحة معروضة للقراءة فقط، ولا يتلوها الصوت المولَّد.</p>
+  <h3 style="font-size:20px;margin-top:10px">تقدّم سارة</h3>
+  <div class="acc" id="acc"></div>
+  <p class="sub" style="font-size:15px">يُحفظ التقدّم على هذا الجهاز وهذا المتصفح فقط.</p>
+  <button class="btn ghost" id="resetAsk">تصفير التقدّم</button>
+  <div id="resetBox"><span>متأكد؟ سيُحذف كل التقدّم.</span><button class="btn" id="resetYes">نعم، صفّر</button><button class="btn ghost" id="resetNo">إلغاء</button></div>
+</details></div></section>
+<footer>صُنعت بحب لسارة عبدالرحمن الحربي</footer>
+
+<!-- modal -->
+<style>
+#modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:20px;background:rgba(51,38,61,.45);backdrop-filter:blur(3px)}
+#modal.on{display:grid}
+#modal .box{max-width:400px;width:100%;text-align:center;padding:26px 22px;animation:pop .4s}
+#modal .ic2{width:120px;height:120px;margin:0 auto 6px;display:grid;place-items:center;font-size:90px}
+#modal .ic2 svg{width:100%;height:100%}
+#modal h3{font-size:clamp(26px,6vw,34px);color:var(--rose)}#modal p{color:var(--mute);margin:.4em 0 1.1em}
+.fly{position:fixed;z-index:65;pointer-events:none;width:30px;height:30px;fill:var(--gold);transition:transform .8s cubic-bezier(.5,-.3,.6,1),opacity .8s}
+</style>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="box card"><div class="ic2" id="mI"></div><h3 id="mT"></h3><p id="mP"></p><button class="btn" id="mOk">رائع!</button></div></div>
+<canvas id="confetti" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:66"></canvas>
+
+<script>
+{
+const NAME='سارة',A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),$=id=>document.getElementById(id);
+const DATA={"sections": [{"id": "pillars", "name": "أركان الإسلام", "icon": "🕌", "color": "#2bb673", "intro": "هلا سارة! هنا بنتعلّم أركان الإسلام الخمسة، ركن ركن.", "src": "من حديث «بُني الإسلام على خمس» — كتاب الدراسات الإسلامية، الصف الرابع، درس منزلة الصلاة", "learn": [["١", "الشهادتان", "شهادة أن لا إله إلا الله، وأن محمدًا رسول الله. معنى «لا إله إلا الله»: لا معبود بحقٍّ إلا الله. ومعنى «محمد رسول الله»: أن نطيعه ونتّبع سنّته ونصدّقه."], ["٢", "إقامة الصلاة", "خمس صلوات في اليوم والليلة: الفجر والظهر والعصر والمغرب والعشاء. الصلاة عمود الإسلام، وهي أول ما يُحاسَب عليه العبد يوم القيامة."], ["٣", "إيتاء الزكاة", "جزء من المال يُعطى للفقراء والمحتاجين إذا بلغ المال مقدارًا معيّنًا. الزكاة تطهّر المال وتنشر المحبة بين الناس."], ["٤", "صوم رمضان", "نمتنع عن الأكل والشرب من طلوع الفجر إلى غروب الشمس، طوال شهر رمضان، طاعةً لله."], ["٥", "حج البيت", "زيارة بيت الله الحرام في مكة المكرمة لأداء مناسك الحج، مرّة واحدة في العمر لمن استطاع."]], "quiz": [["كم عدد أركان الإسلام؟", "خمسة", "ستة", "ثلاثة"], ["وش هو الركن الأول من أركان الإسلام؟", "الشهادتان", "الصلاة", "الصوم"], ["وش معنى «لا إله إلا الله»؟", "لا معبود بحق إلا الله", "لا أحد في السماء", "الله أكبر"], ["وش الركن اللي نسمّيه عمود الإسلام؟", "الصلاة", "الحج", "الزكاة"], ["كم صلاة نصلّي في اليوم والليلة؟", "خمس صلوات", "ثلاث صلوات", "سبع صلوات"], ["الزكاة، لمين نعطيها؟", "للفقراء والمحتاجين", "للأغنياء", "لا نعطيها أحد"], ["في أي شهر نصوم؟", "رمضان", "شعبان", "شوال"], ["الصائم يمتنع عن الأكل والشرب من متى إلى متى؟", "من طلوع الفجر إلى غروب الشمس", "من الظهر إلى العصر", "من المغرب إلى العشاء"], ["وين نحج؟", "مكة المكرمة", "المدينة المنورة", "الرياض"], ["الحج يجب كم مرة في العمر؟", "مرة واحدة لمن استطاع", "كل سنة", "مرتين"], ["وش أول شي يُحاسَب عليه العبد يوم القيامة؟", "الصلاة", "الصوم", "الزكاة"], ["رتّبي: وش الركن الخامس من أركان الإسلام؟", "حج البيت", "صوم رمضان", "إيتاء الزكاة"]]}, {"id": "iman", "name": "أركان الإيمان", "icon": "💛", "color": "#f4a90b", "intro": "تعالي يا سارة نتعرّف على أركان الإيمان الستة، والإحسان.", "src": "من حديث جبريل عليه السلام في صحيح مسلم", "learn": [["١", "الإيمان بالله", "نؤمن أن الله واحد لا شريك له، هو خالقنا ورازقنا، ولا نعبد إلا هو."], ["٢", "الإيمان بالملائكة", "مخلوقات من نور، يطيعون الله ولا يعصونه، ومنهم جبريل عليه السلام."], ["٣", "الإيمان بالكتب", "كتب أنزلها الله على رسله، وآخرها وأعظمها القرآن الكريم."], ["٤", "الإيمان بالرسل", "أرسلهم الله ليعلّموا الناس عبادته، وآخرهم نبيّنا محمد صلى الله عليه وسلم."], ["٥", "الإيمان باليوم الآخر", "يوم القيامة، يوم يحاسب الله فيه الناس على أعمالهم."], ["٦", "الإيمان بالقدر", "نؤمن أن كل شيء يحدث بعلم الله وتقديره، خيره وشره."], ["★", "الإحسان", "أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك."]], "quiz": [["كم عدد أركان الإيمان؟", "ستة", "خمسة", "أربعة"], ["وش الركن الأول من أركان الإيمان؟", "الإيمان بالله", "الإيمان بالملائكة", "الإيمان بالرسل"], ["الملائكة، من وش خلقهم الله؟", "من نور", "من طين", "من نار"], ["وش اسم الملَك اللي نزل بالوحي على النبي؟", "جبريل عليه السلام", "ميكائيل عليه السلام", "إسرافيل عليه السلام"], ["وش آخر الكتب وأعظمها؟", "القرآن الكريم", "التوراة", "الإنجيل"], ["مين آخر الرسل؟", "محمد صلى الله عليه وسلم", "عيسى عليه السلام", "موسى عليه السلام"], ["اليوم الآخر هو:", "يوم القيامة", "يوم الجمعة", "يوم العيد"], ["وش معنى الإحسان؟", "أن تعبد الله كأنك تراه", "أن تكثر الكلام", "أن تنام مبكرًا"], ["أي واحد من هذولا من أركان الإيمان؟", "الإيمان بالقدر خيره وشره", "صوم رمضان", "حج البيت"], ["أي واحد من هذولا من أركان الإسلام، مو من أركان الإيمان؟", "إيتاء الزكاة", "الإيمان بالكتب", "الإيمان بالملائكة"]]}, {"id": "wudu", "name": "الطهارة والوضوء", "icon": "💧", "color": "#2f8fe0", "intro": "يا سارة، هنا بنتعلّم الوضوء: فروضه وسننه ونواقضه، والتيمم.", "src": "كتاب الدراسات الإسلامية، الصف الرابع — الفقه: الوضوء والطهارة، التيمم، المسح على الخفين", "learn": [["١", "النيّة والتسمية", "أنوي الوضوء بقلبي، وأقول: باسم الله."], ["٢", "غسل الكفين", "أغسل كفّيّ ثلاث مرات عند بداية الوضوء."], ["٣", "المضمضة والاستنشاق", "أتمضمض وأستنشق بيدي اليمنى، وأستنثر بيدي اليسرى، ثلاث مرات."], ["٤", "غسل الوجه", "أغسل وجهي ثلاثًا: من منابت شعر الرأس إلى منتهى اللّحيين طولًا، ومن الأذن إلى الأذن عرضًا."], ["٥", "غسل اليدين", "أغسل يديّ إلى المرفقين ثلاثًا، أبدأ باليمنى ثم اليسرى."], ["٦", "مسح الرأس والأذنين", "أمسح رأسي، ثم أمسح أذنيّ: باطنهما بالسبّابتين وظاهرهما بالإبهامين، مرة واحدة."], ["٧", "غسل الرجلين", "أغسل رجلي اليمنى إلى الكعبين ثلاثًا، ثم اليسرى."], ["٨", "الدعاء بعد الوضوء", "أقول: أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله."]], "facts": [["فروض الوضوء ستة", "غسل الوجه ومنه المضمضة والاستنشاق، غسل اليدين إلى المرفقين، مسح الرأس ومنه الأذنان، غسل الرجلين إلى الكعبين، الترتيب، الموالاة."], ["من سنن الوضوء", "التسمية، السواك، غسل الكفين ثلاثًا، التيامن، الغسلة الثانية والثالثة، تخليل الأصابع، الدعاء بعد الوضوء، صلاة ركعتين بعده."], ["نواقض الوضوء", "الخارج من السبيلين كالبول والغائط والريح، النوم المستغرق وما يشبهه كالإغماء، أكل لحم الإبل، ومسّ العورة باليد مباشرة."], ["التيمم", "إذا لم أجد الماء، أو عجزت عن استعماله لمرض أو جرح أو برد شديد: أضرب التراب بيديّ ضربة واحدة، ثم أمسح وجهي، ثم ظاهر كفّيّ."]], "order": ["النية والتسمية", "غسل الكفين", "المضمضة والاستنشاق", "غسل الوجه", "غسل اليدين إلى المرفقين", "مسح الرأس والأذنين", "غسل الرجلين إلى الكعبين"], "quiz": [["كم عدد فروض الوضوء؟", "ستة", "ثلاثة", "عشرة"], ["وش نقول عند بداية الوضوء؟", "باسم الله", "الله أكبر", "السلام عليكم"], ["غسل اليدين في الوضوء يكون إلى وين؟", "إلى المرفقين", "إلى الكوعين فقط", "إلى الكتفين"], ["غسل الرجلين يكون إلى وين؟", "إلى الكعبين", "إلى الركبتين", "الأصابع فقط"], ["مسح الرأس كم مرة؟", "مرة واحدة", "ثلاث مرات", "خمس مرات"], ["في الوضوء، نبدأ باليد اليمنى ولا اليسرى؟", "اليمنى", "اليسرى", "ما يفرق"], ["وش معنى «الموالاة» في الوضوء؟", "ما أفصل بين غسل الأعضاء بوقت طويل", "أغسل كل عضو عشر مرات", "أتوضأ بماء بارد"], ["أي واحد من هذولا من سنن الوضوء؟", "السواك", "غسل الوجه", "مسح الرأس"], ["أي واحد من هذولا ينقض الوضوء؟", "النوم المستغرق", "النعاس الخفيف", "أكل لحم الغنم"], ["أكل لحم الإبل، ينقض الوضوء؟", "نعم ينقضه", "لا ما ينقضه", "فقط إذا كان حارًّا"], ["إذا انتقض وضوئي وأنا أصلي، وش أسوي؟", "أقطع الصلاة وأتوضأ وأعيدها", "أكمل صلاتي عادي", "أجلس مكاني"], ["متى نتيمم؟", "إذا ما وجدنا الماء أو عجزنا عن استعماله", "إذا كان الماء بعيد شوي", "كل يوم جمعة"], ["في التيمم، نضرب التراب كم ضربة؟", "ضربة واحدة", "ثلاث ضربات", "خمس ضربات"], ["في التيمم، وش نمسح؟", "الوجه وظاهر الكفين", "الرجلين فقط", "الرأس والأذنين"], ["مدة المسح على الخفين للمقيم كم؟", "يوم وليلة", "ثلاثة أيام بلياليها", "أسبوع"], ["مدة المسح على الخفين للمسافر كم؟", "ثلاثة أيام بلياليها", "يوم وليلة", "ساعة واحدة"], ["عند دخول الخلاء، وش نقول؟", "اللهم إني أعوذ بك من الخبث والخبائث", "غفرانك", "الحمد لله"], ["عند الخروج من الخلاء، وش نقول؟", "غفرانك", "باسم الله", "السلام عليكم"]]}, {"id": "salah", "name": "الصلاة خطوة بخطوة", "icon": "🤲", "color": "#8b5cf6", "intro": "يا سارة، تعالي نتعلّم صفة الصلاة خطوة بخطوة، ووش نقول في كل حركة.", "src": "كتاب الدراسات الإسلامية، الصف الرابع — الفقه: أركان الصلاة، واجبات الصلاة", "steps": [["stand", "استقبال القبلة والنية", "أقف متّجهة إلى القبلة، وأنوي الصلاة بقلبي.", ""], ["raise", "تكبيرة الإحرام", "أرفع يديّ وأقول:", "الله أكبر"], ["stand", "القيام وقراءة الفاتحة", "أضع يدي اليمنى على اليسرى على صدري، وأقرأ سورة الفاتحة.", ""], ["bow", "الركوع", "أكبّر وأركع، وأقول:", "سبحان ربي العظيم"], ["stand", "الرفع من الركوع", "أرفع وأقول: سمع الله لمن حمده، ثم أعتدل قائمة وأقول:", "ربنا ولك الحمد"], ["prost", "السجود", "أكبّر وأسجد على الأعضاء السبعة: الجبهة والأنف، واليدين، والركبتين، وأطراف القدمين، وأقول:", "سبحان ربي الأعلى"], ["sit", "الجلسة بين السجدتين", "أرفع من السجود وأجلس، وأقول:", "رب اغفر لي"], ["prost", "السجدة الثانية", "أكبّر وأسجد مرة ثانية، وأقول:", "سبحان ربي الأعلى"], ["sit", "التشهّد", "أجلس للتشهد وأقول:", "التحيات لله، والصلوات والطيبات، السلام عليك أيها النبي ورحمة الله وبركاته، السلام علينا وعلى عباد الله الصالحين، أشهد أن لا إله إلا الله، وأشهد أن محمدًا عبده ورسوله"], ["sit", "الصلاة على النبي ﷺ", "في التشهد الأخير أقول:", "اللهم صلِّ على محمد وعلى آل محمد، كما صليت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد، اللهم بارك على محمد وعلى آل محمد، كما باركت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد"], ["sit", "التسليم", "ألتفت إلى اليمين ثم إلى اليسار، وأقول:", "السلام عليكم ورحمة الله"]], "facts": [["أركان الصلاة ١٤ ركنًا", "القيام مع القدرة، تكبيرة الإحرام، قراءة الفاتحة، الركوع، الرفع منه، الاعتدال قائمًا، السجود على الأعضاء السبعة، الرفع من السجود، الجلسة بين السجدتين، التشهد الأخير، الجلوس له، التسليم، الطمأنينة في جميع الأركان، الترتيب بين الأركان."], ["واجبات الصلاة ثمانية", "جميع التكبيرات غير تكبيرة الإحرام، «سبحان ربي العظيم» في الركوع، «سمع الله لمن حمده» للإمام والمنفرد، «ربنا ولك الحمد»، «سبحان ربي الأعلى» في السجود، «رب اغفر لي» بين السجدتين، التشهد الأول، والجلوس له."], ["الفرق بين الركن والواجب", "من ترك أحدهما عمدًا بطلت صلاته. أما إذا تركه ناسيًا: فالركن لا بد أن يأتي به ويسجد للسهو، والواجب يسقط ويسجد للسهو."]], "order": ["تكبيرة الإحرام", "قراءة الفاتحة", "الركوع", "الرفع من الركوع", "السجود", "الجلسة بين السجدتين", "السجدة الثانية", "التشهد", "التسليم"], "quiz": [["بأي شي نبدأ الصلاة؟", "تكبيرة الإحرام", "التسليم", "الركوع"], ["وش نقول في الركوع؟", "سبحان ربي العظيم", "سبحان ربي الأعلى", "رب اغفر لي"], ["وش نقول في السجود؟", "سبحان ربي الأعلى", "سبحان ربي العظيم", "ربنا ولك الحمد"], ["وش نقول في الجلسة بين السجدتين؟", "رب اغفر لي", "الله أكبر", "سبحان ربي العظيم"], ["وش نقول بعد ما نعتدل من الركوع؟", "ربنا ولك الحمد", "سبحان ربي الأعلى", "السلام عليكم"], ["بأي شي نختم الصلاة؟", "التسليم", "التشهد الأول", "تكبيرة الإحرام"], ["وش السورة اللي نقرأها في كل ركعة؟", "الفاتحة", "الإخلاص", "الناس"], ["كم عدد أركان الصلاة؟", "أربعة عشر ركنًا", "خمسة أركان", "ثمانية أركان"], ["كم عدد واجبات الصلاة؟", "ثمانية", "أربعة عشر", "ثلاثة"], ["الأعضاء السبعة في السجود: الجبهة والأنف، واليدان، والركبتان، و...؟", "أطراف القدمين", "الرأس", "الكتفان"], ["«سبحان ربي العظيم» في الركوع، ركن ولا واجب؟", "واجب", "ركن", "سنة"], ["قراءة الفاتحة في الصلاة، ركن ولا واجب؟", "ركن", "واجب", "سنة"], ["تكبيرة الإحرام، ركن ولا واجب؟", "ركن", "واجب", "سنة"], ["التشهد الأول، ركن ولا واجب؟", "واجب", "ركن", "سنة"], ["وش معنى الطمأنينة في الصلاة؟", "التأني وإعطاء كل ركن حقه", "السرعة في الصلاة", "رفع الصوت"], ["إذا تركت واجبًا ناسية، وش أسوي؟", "يسقط وأسجد للسهو", "أعيد الصلاة كلها", "ما أسوي شي"], ["«سمع الله لمن حمده»، مين يقولها؟", "الإمام والمنفرد", "المأموم فقط", "ما أحد يقولها"]]}, {"id": "times", "name": "الصلوات الخمس", "icon": "🌅", "color": "#ef6c3e", "intro": "هلا سارة! تعالي نتعرّف على الصلوات الخمس: أوقاتها وعدد ركعاتها، وفضلها.", "src": "كتاب الدراسات الإسلامية، الصف الرابع — مكانة الصلاة ومواقيتها", "prayers": [["الفجر", "٢", "🌄", "من طلوع الفجر إلى طلوع الشمس"], ["الظهر", "٤", "☀️", "من زوال الشمس عن وسط السماء، إلى أن يصير ظل الشيء مثله"], ["العصر", "٤", "🌤️", "من نهاية وقت الظهر، إلى اصفرار الشمس"], ["المغرب", "٣", "🌇", "من غروب الشمس، إلى مغيب الشفق الأحمر"], ["العشاء", "٤", "🌙", "من مغيب الشفق الأحمر، إلى منتصف الليل"]], "facts": [["منزلة الصلاة", "الصلاة عمود الإسلام، وأول ما يُحاسَب عليه العبد، وتنهى عن الفحشاء والمنكر، والمحافظة عليها سبب للفلاح في الدنيا والآخرة."], ["مثل النهر", "شبّه النبي ﷺ الصلوات الخمس بنهر عند باب أحدنا يغتسل منه كل يوم خمس مرات، فيمحو الله بهن الخطايا."], ["صلاة الجماعة", "صلاة الجماعة أفضل من صلاة الفرد بسبع وعشرين درجة، وتشهدها الملائكة."], ["الصلاة الفائتة", "من نام عن صلاة أو نسيها، يصلّيها إذا تذكّرها أو استيقظ، ولا يؤخّرها."]], "quiz": [["صلاة الفجر كم ركعة؟", "ركعتان", "أربع ركعات", "ثلاث ركعات"], ["صلاة المغرب كم ركعة؟", "ثلاث ركعات", "ركعتان", "أربع ركعات"], ["صلاة الظهر كم ركعة؟", "أربع ركعات", "ركعتان", "ثلاث ركعات"], ["صلاة العشاء كم ركعة؟", "أربع ركعات", "ثلاث ركعات", "ركعتان"], ["صلاة العصر كم ركعة؟", "أربع ركعات", "ركعتان", "ثلاث ركعات"], ["أي صلاة نصليها قبل طلوع الشمس؟", "الفجر", "العصر", "العشاء"], ["أي صلاة يبدأ وقتها بعد غروب الشمس؟", "المغرب", "الظهر", "الفجر"], ["أي صلاة يبدأ وقتها إذا زالت الشمس عن وسط السماء؟", "الظهر", "المغرب", "العشاء"], ["وقت العشاء يبدأ من متى؟", "من مغيب الشفق الأحمر", "من طلوع الشمس", "من الظهر"], ["صلاة الجماعة أفضل من صلاة الفرد بكم درجة؟", "سبع وعشرين درجة", "درجتين", "مئة درجة"], ["إذا نمت عن صلاة الفجر واستيقظت متأخرة، وش أسوي؟", "أصليها أول ما أستيقظ", "أصليها بكرة مع الفجر", "ما أصليها"], ["وش أحب الأعمال إلى الله؟", "الصلاة على وقتها", "النوم", "اللعب"], ["كم عدد ركعات الصلوات الخمس كلها في اليوم؟", "سبع عشرة ركعة", "عشر ركعات", "عشرون ركعة"]]}, {"id": "adhkar", "name": "أذكار وآداب", "icon": "📿", "color": "#e85d9b", "intro": "يا سارة، هنا أذكار ما بعد الصلاة، وآداب المسجد.", "src": "كتاب الدراسات الإسلامية، الصف الرابع — آداب المسجد، الذكر بعد الصلاة", "learn": [["🚪", "دعاء دخول المسجد", "أقدّم رجلي اليمنى وأقول: باسم الله، والصلاة والسلام على رسول الله، اللهم اغفر لي ذنوبي، وافتح لي أبواب رحمتك."], ["🕌", "تحية المسجد", "إذا دخلت المسجد ما أجلس حتى أصلّي ركعتين."], ["🚶‍♀️", "دعاء الخروج من المسجد", "أقدّم رجلي اليسرى وأقول: باسم الله، والصلاة والسلام على رسول الله، اللهم إني أسألك من فضلك."], ["🤫", "آداب المسجد", "أتحلّى بالوقار والسكينة، وأحافظ على نظافته، ولا أرفع صوتي، ولا ألعب فيه."], ["١", "بعد السلام مباشرة", "أستغفر الله، أستغفر الله، أستغفر الله. اللهم أنت السلام، ومنك السلام، تباركت يا ذا الجلال والإكرام."], ["٢", "التسبيح", "سبحان الله، والحمد لله، والله أكبر: ثلاثًا وثلاثين مرة، وتمام المئة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير."], ["٣", "آية الكرسي", "أقرأ آية الكرسي بعد كل صلاة مكتوبة."]], "quiz": [["عند دخول المسجد، أي رجل أقدّم؟", "اليمنى", "اليسرى", "ما يفرق"], ["عند الخروج من المسجد، أي رجل أقدّم؟", "اليسرى", "اليمنى", "ما يفرق"], ["وش نقول بعد السلام من الصلاة مباشرة؟", "أستغفر الله ثلاثًا", "الله أكبر ثلاثًا", "باسم الله ثلاثًا"], ["إذا دخلت المسجد، وش أسوي قبل ما أجلس؟", "أصلي ركعتين تحية المسجد", "أنام", "أتكلم مع صديقاتي"], ["«سبحان الله، والحمد لله، والله أكبر» بعد الصلاة، كم مرة؟", "ثلاثًا وثلاثين مرة", "مرة واحدة", "مئة مرة لكل واحدة"], ["وش الآية اللي نقرأها بعد كل صلاة مكتوبة؟", "آية الكرسي", "آخر آية في البقرة", "أول آية في الفاتحة"], ["دعاء الخروج من المسجد فيه: اللهم إني أسألك من...؟", "فضلك", "رحمتك", "نورك"], ["دعاء دخول المسجد فيه: وافتح لي أبواب...؟", "رحمتك", "فضلك", "بيتك"], ["أي واحد من هذولا من آداب المسجد؟", "الوقار والسكينة", "رفع الصوت", "اللعب والجري"], ["«اللهم أنت السلام ومنك السلام، تباركت يا ذا...»؟", "الجلال والإكرام", "الفضل العظيم", "الرحمة الواسعة"]]}, {"id": "fatiha", "name": "سورة الفاتحة", "icon": "📖", "color": "#0f9b8e", "intro": "يا سارة، الفاتحة أعظم سورة في القرآن. تعالي نفهم معاني كلماتها.", "src": "كتاب الدراسات الإسلامية، الصف الرابع — فضل سورة الفاتحة وتفسيرها", "ayat": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "الرَّحْمَٰنِ الرَّحِيمِ", "مَالِكِ يَوْمِ الدِّينِ", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"], "quiz": [["وش أعظم سورة في القرآن؟", "سورة الفاتحة", "سورة الإخلاص", "سورة الناس"], ["من أسماء سورة الفاتحة:", "السبع المثاني", "سورة النور", "سورة الملك"], ["ليش سمّيت الفاتحة «السبع المثاني»؟", "لأنها تُعاد في كل ركعة", "لأنها طويلة", "لأنها آخر سورة"], ["وش معنى «الحمد لله»؟", "الثناء على الله بصفات الكمال", "النوم بعد الأكل", "السلام على الناس"], ["وش معنى «ربّ العالمين»؟", "مالك جميع المخلوقات ومدبّرهم", "أول المخلوقات", "أكبر الجبال"], ["وش معنى «يوم الدين»؟", "يوم الجزاء والحساب، يوم القيامة", "يوم الجمعة", "يوم العيد"], ["وش معنى «إياك نعبد»؟", "نعبدك وحدك ولا نعبد أحدًا غيرك", "نحبك ونحب غيرك", "نسمعك"], ["وش معنى «إياك نستعين»؟", "نطلب العون منك وحدك", "نطلب العون من الناس", "نستريح"], ["وش معنى «اهدنا»؟", "أرشدنا ووفقنا", "أعطنا هدية", "أسكتنا"], ["«الصراط المستقيم» هو:", "دين الإسلام، الطريق الواضح", "طريق السيارات", "جسر طويل"], ["«الرحمن» معناه:", "ذو الرحمة الواسعة لجميع الخلق", "القوي الشديد", "الكريم بالمال فقط"], ["قراءة الفاتحة في الصلاة:", "ركن من أركان الصلاة", "سنة", "ما نقرأها"]]}]};
+const SEC=DATA.sections,secOf=id=>SEC.find(s=>s.id===id);
+const RANKS=[['بذرة صغيرة',0],['زهرة متفتحة',100],['بستانية ماهرة',300],['حارسة الحديقة',600],['نجمة الحديقة',1000]];
+const PRAISE=['كفو يا '+NAME+'!','ما شاء الله عليكِ يا '+NAME+'!','يا حلوك يا شاطرة!','صح عليكِ! الله يحفظك!','وردة جديدة لكِ يا '+NAME+'!'];
+const TRY=['قرّبتي يا '+NAME+'! جرّبي مرة ثانية','لا، مو هذي. فكّري شوي وجرّبي','عادي يا شاطرة، جرّبي ثاني'];
+const BUB=['كل سؤال تجاوبينه يسقي حديقتك!','الصلاة نور يا '+NAME,'الغلط عادي — جرّبي مرة ثانية وبتضبطين!','وش رايك بجولة زيادة؟ حديقتك تبي ماء','أنتِ أشطر مما تتوقعين يا '+NAME+'!','كل يوم نتعلّم شي جديد من ديننا','اسمعي البطاقة، وبعدين جرّبي الأسئلة'];
+const PET=['#ff8fc0','#ffb347','#b38bff','#6fc3ff','#ff6f91','#ffd34d','#7be0b0','#ff9a8b'];
+/* state */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const fresh=()=>{const sk={};SEC.forEach(s=>sk[s.id]={c:0,w:0,best:0,heard:[]});return {stars:0,xp:0,sk,medals:[],days:[],mis:{day:'',p:[0,0,0],paid:false},orders:{},perfect:0,best:0}};
+let S=fresh();try{const s=JSON.parse(localStorage.getItem('sara-v1')||'null');if(s){S=Object.assign(fresh(),s);SEC.forEach(x=>S.sk[x.id]=Object.assign({c:0,w:0,best:0,heard:[]},S.sk[x.id]||{}))}}catch(e){}
+const save=()=>{try{localStorage.setItem('sara-v1',JSON.stringify(S))}catch(e){}};
+if(!S.days.includes(today())){S.days.push(today());S.days=S.days.slice(-60);save()}
+const streak=()=>{let n=0,d=new Date();while(S.days.includes(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())){n++;d.setDate(d.getDate()-1)}return Math.max(1,n)};
+/* voice */
+const CLIPS={};["F-salah-0", "F-salah-1", "F-salah-2", "F-times-0", "F-times-1", "F-times-2", "F-times-3", "F-wudu-0", "F-wudu-1", "F-wudu-2", "F-wudu-3", "L-adhkar-0", "L-adhkar-1", "L-adhkar-2", "L-adhkar-3", "L-adhkar-4", "L-adhkar-5", "L-adhkar-6", "L-iman-0", "L-iman-1", "L-iman-2", "L-iman-3", "L-iman-4", "L-iman-5", "L-iman-6", "L-pillars-0", "L-pillars-1", "L-pillars-2", "L-pillars-3", "L-pillars-4", "L-wudu-0", "L-wudu-1", "L-wudu-2", "L-wudu-3", "L-wudu-4", "L-wudu-5", "L-wudu-6", "L-wudu-7", "P-0", "P-1", "P-2", "P-3", "P-4", "S-0", "S-1", "S-10", "S-2", "S-3", "S-4", "S-5", "S-6", "S-7", "S-8", "S-9", "album", "badge", "combo-3", "intro-adhkar", "intro-fatiha", "intro-iman", "intro-pillars", "intro-salah", "intro-times", "intro-wudu", "mission", "missions-all", "order-done", "order-salah", "order-wudu", "praise-0", "praise-1", "praise-2", "praise-3", "praise-4", "q-adhkar-0", "q-adhkar-1", "q-adhkar-2", "q-adhkar-3", "q-adhkar-4", "q-adhkar-5", "q-adhkar-6", "q-adhkar-7", "q-adhkar-8", "q-adhkar-9", "q-fatiha-0", "q-fatiha-1", "q-fatiha-10", "q-fatiha-11", "q-fatiha-2", "q-fatiha-3", "q-fatiha-4", "q-fatiha-5", "q-fatiha-6", "q-fatiha-7", "q-fatiha-8", "q-fatiha-9", "q-iman-0", "q-iman-1", "q-iman-2", "q-iman-3", "q-iman-4", "q-iman-5", "q-iman-6", "q-iman-7", "q-iman-8", "q-iman-9", "q-pillars-0", "q-pillars-1", "q-pillars-10", "q-pillars-11", "q-pillars-2", "q-pillars-3", "q-pillars-4", "q-pillars-5", "q-pillars-6", "q-pillars-7", "q-pillars-8", "q-pillars-9", "q-salah-0", "q-salah-1", "q-salah-10", "q-salah-11", "q-salah-12", "q-salah-13", "q-salah-14", "q-salah-15", "q-salah-16", "q-salah-2", "q-salah-3", "q-salah-4", "q-salah-5", "q-salah-6", "q-salah-7", "q-salah-8", "q-salah-9", "q-times-0", "q-times-1", "q-times-10", "q-times-11", "q-times-12", "q-times-2", "q-times-3", "q-times-4", "q-times-5", "q-times-6", "q-times-7", "q-times-8", "q-times-9", "q-wudu-0", "q-wudu-1", "q-wudu-10", "q-wudu-11", "q-wudu-12", "q-wudu-13", "q-wudu-14", "q-wudu-15", "q-wudu-16", "q-wudu-17", "q-wudu-2", "q-wudu-3", "q-wudu-4", "q-wudu-5", "q-wudu-6", "q-wudu-7", "q-wudu-8", "q-wudu-9", "rank-1", "rank-2", "rank-3", "rank-4", "round-1", "round-2", "round-3", "show-answer", "streak", "try-0", "try-1", "try-2", "welcome-e", "welcome-m"].forEach(k=>CLIPS[k]='audio/'+k+'.mp3');
+const pre={},clip=k=>pre[k]||(pre[k]=new Audio(CLIPS[k]));
+let muted=false,cur=null,arV=null;
+const pv=()=>{const v=speechSynthesis.getVoices();arV=v.find(x=>/ar[-_]SA/i.test(x.lang)&&/female|zeina|laila|hoda|salma/i.test(x.name))||v.find(x=>/^ar/i.test(x.lang))||null};
+if('speechSynthesis' in window){pv();speechSynthesis.onvoiceschanged=pv}
+function stop(){try{if(cur){cur.pause();cur.onended=null}speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+function say(t,k,then){if(muted){then&&then();return}stop();if(k&&CLIPS[k]){cur=clip(k);try{cur.currentTime=0}catch(e){}cur.onended=()=>{cur.onended=null;then&&then()};cur.play().catch(()=>tts(t));return}tts(t)}
+function tts(t){if(!('speechSynthesis' in window)||muted)return;const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(arV)u.voice=arV;u.rate=.9;u.pitch=1.15;speechSynthesis.speak(u)}
+const praise=()=>{const i=Math.floor(Math.random()*5);say(PRAISE[i],'praise-'+i)},tryAgain=()=>{const i=Math.floor(Math.random()*3);say(TRY[i],'try-'+i)};
+/* sfx + confetti */
+let ac=null;function tone(n,type='sine',v=.15){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;n.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8})}catch(e){}}
+const sfx={ok:()=>tone([[660,.1],[880,.1],[1320,.22]],'triangle'),no:()=>tone([[300,.12],[230,.18]],'sine',.1),pop:()=>tone([[600,.06],[900,.08]]),chime:()=>tone([[784,.12],[988,.12],[1175,.3]],'sine',.12),fan:()=>tone([[523,.14],[659,.14],[784,.14],[1047,.4]],'triangle',.17)};
+const cv=$('confetti'),cx=cv.getContext('2d');let P=[],raf=0;
+function confetti(n=120){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;const c=['#ff8fc0','#ffd34d','#7be0b0','#b38bff','#6fc3ff'];for(let i=0;i<n;i++)P.push({x:innerWidth/2,y:innerHeight*.42,vx:(Math.random()-.5)*15,vy:Math.random()*-14-4,s:Math.random()*8+6,c:c[i%5],r:Math.random()*6,l:120,petal:Math.random()<.5});if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.15;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;if(p.petal){cx.beginPath();cx.ellipse(0,0,p.s/2,p.s/4,0,0,7);cx.fill()}else cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});raf=P.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+/* modal */
+let Q=[],showing=false;function celebrate(icon,title,text,key,voice){Q.push({icon,title,text,key,voice});if(!showing)nm()}
+function nm(){const m=Q.shift();if(!m){showing=false;$('modal').classList.remove('on');return}showing=true;$('mI').innerHTML=m.icon;$('mT').textContent=m.title;$('mP').textContent=m.text;$('modal').classList.add('on');sfx.fan();confetti(170);setTimeout(()=>say(m.voice||m.title,m.key),300);$('mOk').focus()}
+$('mOk').onclick=nm;
+const FLOWER_ICON=c=>`<svg viewBox="-30 -30 60 70"><use href="#flower" style="--x:0"/><style>.mfl .pet{fill:${c}}</style></svg>`;
+/* medals */
+const MED=[['first','أول نجمة','اجمعي أول نجمة','#f4a90b','١',()=>S.stars>=1],
+ ['pillars','حافظة الأركان','١٠ إجابات صحيحة في أركان الإسلام','#2bb673','٥',()=>S.sk.pillars.c>=10],
+ ['iman','قلب مؤمن','١٠ إجابات صحيحة في أركان الإيمان','#f4a90b','٦',()=>S.sk.iman.c>=10],
+ ['wudu','متقنة الوضوء','١٥ إجابة صحيحة في الوضوء','#2f8fe0','💧',()=>S.sk.wudu.c>=15],
+ ['salah','مصلّية متقنة','١٥ إجابة صحيحة في الصلاة','#8b5cf6','١٤',()=>S.sk.salah.c>=15],
+ ['times','حارسة الأوقات','١٠ إجابات صحيحة في الصلوات الخمس','#ef6c3e','٥',()=>S.sk.times.c>=10],
+ ['adhkar','ذاكرة لله','١٠ إجابات صحيحة في الأذكار','#e85d9b','٣٣',()=>S.sk.adhkar.c>=10],
+ ['fatiha','فاهمة الفاتحة','١٠ إجابات صحيحة في الفاتحة','#0f9b8e','٧',()=>S.sk.fatiha.c>=10],
+ ['order','مرتّبة ماهرة','رتّبي الوضوء والصلاة صح','#5aa9e6','✓',()=>S.orders.wudu&&S.orders.salah],
+ ['listen','مستمعة رائعة','اسمعي ٢٠ بطاقة تعليمية','#c084fc','🎧',()=>SEC.reduce((a,s)=>a+S.sk[s.id].heard.length,0)>=20],
+ ['perfect','جولة مثالية','جولة كاملة بلا أخطاء','#ff6f91','٣',()=>S.perfect>=1],
+ ['combo','سلسلة ذهبية','٥ إجابات صحيحة متتالية','#ffb347','٥',()=>S.best>=5],
+ ['days','مثابرة','تعلّمي ٣ أيام متتالية','#7be0b0','٣',()=>streak()>=3],
+ ['stars','جامعة النجوم','اجمعي ١٠٠ نجمة','#f4a90b','١٠٠',()=>S.stars>=100]];
+const medalSVG=(c,g)=>`<svg viewBox="0 0 64 76"><path d="M18 0h12l6 22H24zM34 0h12L40 22H28z" fill="${c}" opacity=".7"/><circle cx="32" cy="46" r="26" fill="${c}"/><circle cx="32" cy="46" r="20" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><text x="32" y="${g.length>2?53:55}" text-anchor="middle" font-size="${g.length>2?16:22}" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif">${g}</text></svg>`;
+function checkMedals(){MED.forEach(([id,t,d,c,g,f])=>{if(!S.medals.includes(id)&&f()){S.medals.push(id);save();celebrate(medalSVG(c,g),'وسام جديد: '+t,d+' — كفو يا '+NAME+'!','badge','يا سلام! أخذتي وسام جديد يا '+NAME)}});renderMedals()}
+function renderMedals(){$('medalList').innerHTML=MED.map(([id,t,d,c,g])=>`<div class="md ${S.medals.includes(id)?'':'off'}">${medalSVG(c,g)}<b>${t}</b><small>${d}</small></div>`).join('');$('stMedals').textContent=A(S.medals.length)}
+/* missions */
+const MPOOL=[['pillars',5,'جاوبي ٥ أسئلة في أركان الإسلام'],['wudu',5,'جاوبي ٥ أسئلة في الوضوء'],['salah',5,'جاوبي ٥ أسئلة في الصلاة'],['times',4,'جاوبي ٤ أسئلة في الصلوات الخمس'],['iman',4,'جاوبي ٤ أسئلة في أركان الإيمان'],['adhkar',4,'جاوبي ٤ أسئلة في الأذكار'],['fatiha',4,'جاوبي ٤ أسئلة في الفاتحة'],['listen',3,'اسمعي ٣ بطاقات تعليمية'],['round',2,'كمّلي جولتين'],['order',1,'رتّبي الوضوء أو الصلاة']];
+function todays(){const d=today();let h=7;for(const ch of d)h=(h*31+ch.charCodeAt(0))%9973;const idx=[];let i=h;while(idx.length<3){const k=i%MPOOL.length;if(!idx.includes(k))idx.push(k);i=i*7+3}return idx.map(k=>MPOOL[k])}
+if(S.mis.day!==today())S.mis={day:today(),p:[0,0,0],paid:false};
+function bump(type){const M=todays();let ch=false;M.forEach(([t,n],i)=>{if(t===type&&S.mis.p[i]<n){S.mis.p[i]++;ch=true;if(S.mis.p[i]===n){sfx.chime();if(!M.every(([,nn],j)=>S.mis.p[j]>=nn))setTimeout(()=>say('خلّصتي مهمة من مهام اليوم! كفو يا شاطرة','mission'),1300)}}});
+  if(ch){if(!S.mis.paid&&M.every(([,n],i)=>S.mis.p[i]>=n)){S.mis.paid=true;S.misDone=(S.misDone||0)+1;addStars(10);celebrate('🌷','كل مهام اليوم!','١٠ نجوم زيادة لحديقتك يا '+NAME,'missions-all','خلّصتي كل مهام اليوم يا '+NAME+'! أنتِ بطلة والله')}save();renderMis()}}
+function renderMis(){const M=todays();$('misList').innerHTML=M.map(([t,n,x],i)=>{const p=Math.min(S.mis.p[i],n);return `<div class="mi card ${p>=n?'ok':''}"><span class="t">${x}</span><div class="bar"><i style="width:${p/n*100}%"></i></div><small>${A(p)} من ${A(n)}</small></div>`}).join('')}
+/* progress */
+const rankOf=x=>{let r=0;RANKS.forEach(([,t],i)=>{if(x>=t)r=i});return r};
+function fly(el){try{const a=el.getBoundingClientRect(),b=$('starPill').getBoundingClientRect(),s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','fly');s.innerHTML='<use href="#star"/>';s.style.left=a.left+a.width/2-15+'px';s.style.top=a.top+a.height/2-15+'px';document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translate(${b.left-a.left-a.width/2+20}px,${b.top-a.top-a.height/2+4}px) scale(.7)`;s.style.opacity='.4'});setTimeout(()=>{s.remove();$('starPill').animate([{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:400})},820)}catch(e){}}
+const flowers=()=>Math.min(18,Math.floor(S.stars/3));
+let lastFl=flowers();
+function addStars(n,el){S.stars+=n;save();if(el)fly(el);refresh()}
+function addXP(n){const b=rankOf(S.xp);S.xp+=n;save();const a=rankOf(S.xp);refresh();if(a>b)celebrate('🌸','رتبة جديدة: '+RANKS[a][0],'صرتي '+RANKS[a][0]+' يا '+NAME+' — كمّلي!','rank-'+a)}
+function renderPlots(){const n=flowers();$('plots').innerHTML=Array.from({length:18},(_,i)=>i<n?`<svg viewBox="-20 -24 40 60" class="${i>=lastFl?'on':''}"><g style="fill:${PET[i%8]}"><use href="#flower"/></g></svg>`:`<svg viewBox="-20 -24 40 60"><use href="#sprout" y="12" opacity="${i<n+3?1:.35}"/></svg>`).join('');lastFl=n;$('stFlowers').textContent=A(n)}
+function refresh(){const r=rankOf(S.xp),lo=RANKS[r][1],hi=RANKS[r+1]?RANKS[r+1][1]:lo;
+  $('starCount').textContent=A(S.stars);$('stStars').textContent=A(S.stars);$('stDays').textContent=A(streak());
+  $('rankN').textContent=A(r+1);$('rankT').textContent=RANKS[r][0];$('hdrRank').textContent=RANKS[r][0];
+  $('xpBar').style.width=(hi>lo?(S.xp-lo)/(hi-lo)*100:100)+'%';$('xpLbl').textContent=RANKS[r+1]?`${A(S.xp)} نقطة · باقي ${A(hi-S.xp)} لرتبة «${RANKS[r+1][0]}»`:`${A(S.xp)} نقطة · وصلتي أعلى رتبة!`;
+  renderPlots();renderGrid();renderAcc()}
+function mastery(s){const k=S.sk[s.id],nl=(s.learn||s.steps||s.prayers||[]).length+(s.facts||[]).length||1;return Math.round(Math.min(1,k.c/20)*75+Math.min(1,k.heard.length/nl)*25)}
+function renderGrid(){$('lessonGrid').innerHTML=SEC.map(s=>{const m=mastery(s),C=2*Math.PI*38;return `<button class="ls ${cur2===s.id?'sel':''}" data-id="${s.id}" style="--c:${s.color}"><div class="ring"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="38" fill="none" stroke="#f3e9ef" stroke-width="7"/><circle cx="43" cy="43" r="38" fill="none" stroke="${s.color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*m/100} ${C}" transform="rotate(-90 43 43)"/></svg><span>${s.icon}</span></div><b>${s.name}</b><small>إتقان ${A(m)}٪</small></button>`}).join('')+`<button class="ls" data-id="mix" style="--c:#ff6f91"><div class="ring"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="38" fill="#ffe3ea"/></svg><span>🏆</span></div><b>التحدي الكبير</b><small>أسئلة من كل الدروس</small></button>`}
+function renderAcc(){$('acc').innerHTML=SEC.map(s=>{const k=S.sk[s.id],t=k.c+k.w,p=t?Math.round(k.c/t*100):0;return `<div><span>${s.name}</span><span class="b"><i style="width:${p}%;background:${s.color}"></i></span><span>${t?'دقة '+A(p)+'٪':'لم تبدأ'}</span></div>`}).join('')}
+/* lesson panel */
+let cur2=null,tab='learn';const pane=$('pane');
+$('lessonGrid').onclick=e=>{const b=e.target.closest('.ls');if(!b)return;sfx.pop();if(b.dataset.id==='mix'){openMix();return}open(b.dataset.id)};
+function open(id){cur2=id;const s=secOf(id);$('panel').style.display='block';$('panel').style.setProperty('--c',s.color);$('pEm').textContent=s.icon;$('pName').textContent=s.name;$('pSrc').textContent=s.src;
+  const T=[['learn','تعلّمي']];if(s.order)T.push(['order','رتّبي']);T.push(['quiz','تدرّبي']);
+  $('pTabs').innerHTML=T.map(([k,l])=>`<button role="tab" data-t="${k}">${l}</button>`).join('');$('pTabs').style.display='flex';
+  renderGrid();showTab('learn');$('panel').scrollIntoView({block:'start'});say(s.intro,'intro-'+id)}
+$('pTabs').onclick=e=>{const b=e.target.closest('button');if(b){sfx.pop();showTab(b.dataset.t,true)}};
+$('backBtn').onclick=()=>{stop();$('panel').style.display='none';cur2=null;renderGrid();$('lessons').scrollIntoView()};
+function showTab(t,speak){tab=t;document.querySelectorAll('#pTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));const s=secOf(cur2);
+  if(t==='learn')renderLearn(s);if(t==='order'){orderGame(s,speak)}if(t==='quiz')startRound(s.id)}
+function heard(s,key){const h=S.sk[s.id].heard;if(!h.includes(key)){h.push(key);save();bump('listen');refresh();checkMedals()}}
+function renderLearn(s){let h='';
+  if(s.learn)h+=`<div class="cards">${s.learn.map((c,i)=>`<button class="lc ${S.sk[s.id].heard.includes('L'+i)?'heard':''}" data-k="L${i}" data-clip="L-${s.id}-${i}"><span class="n">${c[0]}</span><b>${c[1]}</b><p>${c[2]}</p><span class="play">🔊 اسمعي</span></button>`).join('')}</div>`;
+  if(s.steps)h+=`<div id="stepBox"></div>`;
+  if(s.prayers)h+=`<div class="pray">${s.prayers.map((p,i)=>`<button class="pr lc ${S.sk[s.id].heard.includes('P'+i)?'heard':''}" data-k="P${i}" data-clip="P-${i}"><span class="e">${p[2]}</span><b>${p[0]}</b><span class="rk">${p[1]==='٢'?'ركعتان':p[1]==='٣'?'٣ ركعات':'٤ ركعات'}</span><small>${p[3]}</small></button>`).join('')}</div>`;
+  if(s.ayat)h+=`<div class="ayat quran">${s.ayat.map((a,i)=>`<span>${a} ﴿${A(i+1)}﴾</span>`).join('')}</div><p class="note">الآيات للقراءة فقط. التلاوة الصحيحة تؤخذ من القارئ أو المعلمة. اضغطي «تدرّبي» لأسئلة معاني الكلمات من الكتاب.</p>`;
+  if(s.facts)h+=`<div class="facts">${s.facts.map((f,i)=>`<button class="fact lc ${S.sk[s.id].heard.includes('F'+i)?'heard':''}" data-k="F${i}" data-clip="F-${s.id}-${i}"><b>${f[0]}</b><span>${f[1]}</span><span class="play">🔊 اسمعي</span></button>`).join('')}</div>`;
+  h+=`<p style="text-align:center;margin-top:18px">${s.order?'<button class="btn gold" data-go="order">رتّبي الخطوات</button> ':''}<button class="btn" data-go="quiz">ابدئي التدريب</button></p>`;
+  pane.innerHTML=h;
+  pane.querySelectorAll('.lc').forEach(b=>b.onclick=()=>{const txt=b.innerText.replace('🔊 اسمعي','');say(txt,b.dataset.clip);b.classList.add('heard');heard(s,b.dataset.k)});
+  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showTab(b.dataset.go,true));
+  if(s.steps)stepView(s,0);
+}
+function stepView(s,i){const st=s.steps[i],box=$('stepBox');
+  box.innerHTML=`<div class="step"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p-${st[0]}"/></svg><div><div class="sub">الخطوة ${A(i+1)} من ${A(s.steps.length)}</div><h3>${st[1]}</h3><p style="margin:.3em 0 0">${st[2]}</p>${st[3]?`<div class="say">«${st[3]}»</div>`:''}</div></div>
+  <div class="nav2"><button class="btn ghost" id="sPrev" ${i===0?'disabled style="opacity:.4"':''}>→ السابقة</button><div class="sdots">${s.steps.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><button class="btn" id="sNext" style="background:var(--lav);box-shadow:0 6px 0 #6b3fd6">${i===s.steps.length-1?'إعادة ↺':'التالية ←'}</button></div>
+  <p style="text-align:center;margin:8px 0 0"><button class="btn ghost" id="sHear">🔊 اسمعي الخطوة</button></p>`;
+  const sp=()=>{say(st[1]+'. '+st[2]+' '+st[3],'S-'+i);heard(s,'S'+i)};
+  $('sHear').onclick=sp;$('sPrev').onclick=()=>{if(i>0){sfx.pop();stepView(s,i-1)}};$('sNext').onclick=()=>{sfx.pop();stepView(s,i===s.steps.length-1?0:i+1);setTimeout(()=>{const j=i===s.steps.length-1?0:i+1;say(s.steps[j][1]+'. '+s.steps[j][2]+' '+s.steps[j][3],'S-'+j);heard(s,'S'+j)},150)}}
+/* order game */
+function orderGame(s,speak){const seq=s.order;let got=0,miss=0;const pool=shuf(seq.map((x,j)=>({x,j})));
+  const draw=()=>{pane.innerHTML=`<div class="q">${s.id==='wudu'?'رتّبي خطوات الوضوء':'رتّبي حركات الصلاة'}</div><p class="sub" style="text-align:center;margin-top:-6px">اضغطي على الخطوة اللي بعدها بالترتيب</p>
+    <div class="ord">${seq.map((x,i)=>`<div class="slot ${i<got?'f':''}"><i>${A(i+1)}</i>${i<got?x:''}</div>`).join('')}</div>
+    <div class="pool">${pool.filter(p=>p.j>=got).map(p=>`<button data-j="${p.j}">${p.x}</button>`).join('')}</div>`;
+    pane.querySelectorAll('.pool button').forEach(b=>b.onclick=()=>{if(+b.dataset.j===got){got++;sfx.pop();draw();if(got===seq.length)done()}else{b.classList.add('no');sfx.no();miss++;setTimeout(()=>b.classList.remove('no'),450);tryAgain()}})};
+  const done=()=>{const first=!S.orders[s.id];S.orders[s.id]=true;addStars(miss===0?5:3);addXP(25);bump('order');save();checkMedals();confetti(200);sfx.fan();say('ترتيب صحيح! كفو يا '+NAME,'order-done');
+    pane.insertAdjacentHTML('beforeend',`<p style="text-align:center;margin-top:16px;font-weight:800;color:var(--mint);font-size:22px">ترتيب صحيح! ${miss===0?'+٥ نجوم':'+٣ نجوم'}</p><p style="text-align:center"><button class="btn gold" id="oAgain">مرة ثانية</button> <button class="btn" id="oQuiz">ابدئي التدريب</button></p>`);$('oAgain').onclick=()=>orderGame(s);$('oQuiz').onclick=()=>showTab('quiz',true)};
+  draw();if(speak!==false)say(s.id==='wudu'?'رتّبي خطوات الوضوء بالترتيب الصحيح':'رتّبي حركات الصلاة بالترتيب الصحيح','order-'+s.id)}
+/* quiz rounds */
+const rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let R=null,combo=0;
+function openMix(){cur2=null;$('panel').style.display='block';$('panel').style.setProperty('--c','#ff6f91');$('pEm').textContent='🏆';$('pName').textContent='التحدي الكبير';$('pSrc').textContent='أسئلة مختلطة من كل الدروس';$('pTabs').style.display='none';renderGrid();$('panel').scrollIntoView({block:'start'});startRound('mix')}
+function startRound(id){R={id,i:0,res:[],miss:0,lock:false,used:new Set()};nextQ()}
+function pickQ(){let s,i,t=0;do{s=R.id==='mix'?rnd(SEC):secOf(R.id);i=Math.floor(Math.random()*s.quiz.length);t++}while(R.used.has(s.id+i)&&t<60);R.used.add(s.id+i);return [s,i]}
+function head(){return `<div class="ghead"><div class="dots">${[0,1,2,3,4].map(i=>`<i class="${R.res[i]===1?'ok':R.res[i]===0?'half':i===R.i?'now':''}"></i>`).join('')}</div><div class="combo">${combo>=2?'🌸 '+A(combo)+' متتالية':''}</div></div>`}
+function nextQ(){if(R.i>=5)return summary();R.miss=0;R.lock=false;const [s,i]=pickQ(),[q,ok,...bad]=s.quiz[i],key='q-'+s.id+'-'+i,opts=shuf([ok,...bad]);R.s=s;
+  pane.innerHTML=head()+`<div class="q">${q}</div><button class="btn hq" id="hq">🔊 اسمعي السؤال</button><div class="opts">${opts.map(o=>`<button data-v="${o}">${o}</button>`).join('')}</div><div class="src">${R.id==='mix'?s.name+' · ':''}${s.src}</div>`;
+  $('hq').onclick=()=>say(q,key);setTimeout(()=>say(q,key),250);
+  const all=[...pane.querySelectorAll('.opts button')];
+  all.forEach(b=>b.onclick=()=>{if(R.lock)return;if(b.dataset.v===ok){b.classList.add('ok');solved(b)}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),450);R.miss++;combo=0;sfx.no();
+    if(R.miss>=2){all.forEach(x=>{if(x.dataset.v===ok)x.classList.add('reveal')});R.lock=true;R.res.push(0);S.sk[s.id].w++;save();say('ولا يهمك يا '+NAME+'! هذا الجواب الصح، احفظيه للمرة الجاية','show-answer');R.i++;setTimeout(nextQ,3200)}else tryAgain()}})}
+function solved(el){R.lock=true;const first=R.miss===0,s=R.s;R.res.push(first?1:0);
+  if(first){S.sk[s.id].c++;combo++;S.best=Math.max(S.best,combo);addStars(1,el);addXP(10);sfx.ok();if(combo===3)say('ثلاث صح ورا بعض! ما شاء الله عليكِ','combo-3');else if(combo>0&&combo%5===0){confetti(140);say('صح ورا صح! أنتِ بطلة يا '+NAME,'streak')}else praise()}
+  else{S.sk[s.id].w++;combo=0;addXP(5);sfx.pop();praise()}
+  bump(s.id);save();refresh();checkMedals();R.i++;setTimeout(nextQ,1500)}
+function summary(){const ok=R.res.filter(x=>x===1).length,st=ok===5?3:ok>=3?2:1;if(R.id!=='mix'){S.sk[R.id].best=Math.max(S.sk[R.id].best,st)}if(st===3){S.perfect++;addStars(3)}save();bump('round');checkMedals();
+  pane.innerHTML=`<div class="sum"><div class="q">${st===3?'ولا غلطة! 🌷':st===2?'أداء حلو!':'شاطرة، كمّلي!'}</div><div>${[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=st?'on':''}"><use href="#star"/></svg>`).join('')}</div><p style="color:var(--mute);font-size:19px">${A(ok)} من ٥ صح من أول مرة${st===3?' · +٣ نجوم':''}</p>
+  <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="again">جولة جديدة</button><button class="btn ghost" id="toLearn">${R.id==='mix'?'رجوع للدروس':'رجوع للتعلّم'}</button></p></div>`;
+  if(st===3)confetti(220);setTimeout(()=>say(['','شاطرة يا '+NAME,'زين يا '+NAME,'ثلاث نجوم! ما شاء الله عليكِ'][st],'round-'+st),300);
+  $('again').onclick=()=>startRound(R.id);$('toLearn').onclick=()=>{if(R.id==='mix'){$('backBtn').click()}else showTab('learn')}}
+/* misc */
+$('resetAsk').onclick=()=>$('resetBox').style.display='flex';$('resetNo').onclick=()=>$('resetBox').style.display='none';$('resetYes').onclick=()=>{S=fresh();S.days=[today()];S.mis.day=today();save();location.reload()};
+const mb=$('mute');mb.onclick=()=>{muted=!muted;mb.textContent=muted?'🔇':'🔊';mb.setAttribute('aria-pressed',muted);if(muted)stop()};
+const hr=new Date().getHours();$('greet').textContent=hr<12?'صباح الخير يا '+NAME+' ☀️':'مساء الخير يا '+NAME+' 🌙';
+let bi=0;setInterval(()=>{const b=$('bubble');b.style.opacity=0;setTimeout(()=>{bi=(bi+1)%BUB.length;b.textContent=BUB[bi];b.style.opacity=1},300)},7000);
+$('go').onclick=()=>{$('splash').classList.add('gone');sfx.chime();confetti(90);say((hr<12?'صباح الخير':'مساء الخير')+' يا سارة عبدالرحمن الحربي! هلا والله بسارة! يلّا نسقي حديقتنا، ونتعلّم أمور ديننا!',hr<12?'welcome-m':'welcome-e')};
+refresh();renderMis();renderMedals();
+}
+</script>
+</body>
+</html>
